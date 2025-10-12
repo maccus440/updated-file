@@ -1,0 +1,1118 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.hero {
+    display: flex;
+    background: #f8b8c3;
+    width: 100%;
+    justify-content: center;
+    padding: 2rem 0 1rem 0;
+}
+
+
+
+
+
+.logo h1 {
+    position: relative;
+    font-family: "Roboto", sans-serif;
+    letter-spacing: 10px;
+    font-size: 35px;
+    max-width: 50%;
+    /* right: 5em; */
+    margin-right: 8rem;
+    white-space: nowrap;
+    padding: 10px 0;
+    font-style: italic;
+    cursor: pointer;
+    color: #000;
+}
+
+
+nav {
+    position: relative;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    margin-right: 30rem;
+}
+
+
+nav a {
+    text-decoration: none;
+    display: inline-block;
+    color: black;
+    position: relative;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    margin-left: 5px;
+    z-index: 1;
+}
+
+/* Hamburger button styles */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    z-index: 1001;
+}
+
+.nav-toggle span {
+    display: block;
+    height: 4px;
+    width: 28px;
+    background: #333;
+    margin: 5px 0;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Responsive nav links */
+.nav-links {
+    display: none;
+    gap: 1.5em;
+    align-items: center;
+}
+
+
+
+.srch {
+    align-self: center;
+    position: relative;
+    right: 3rem;
+
+}
+
+.srch :first-child {
+    position: relative;
+    right: 1rem;
+}
+
+.srch #icons {
+    text-decoration: none;
+    color: #020202;
+    font-size: 1rem;
+}
+
+nav .third {
+    height: 85%;
+    padding: 0 15px;
+    align-content: center;
+    background: blue;
+    border-radius: 10px;
+}
+
+
+
+#sectionss {
+    width: 100%;
+    position: relative;
+    background: url(picture/portrait-happy-african-american-woman-covers-half-face-with-green-leaf-cleans-face-washes-with-bubble-soap-stands-topless-cares-aboout-her-beauty-body.jpg);
+    height: 650px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    object-fit: cover;
+}
+
+#sectionss img {
+    position: absolute;
+    object-fit: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: fade 12s infinite;
+    /* 12s = 3 images × 4s each */
+}
+
+/* Stagger animations for each image */
+#sectionss img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+#sectionss img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+#sectionss img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+@keyframes fade {
+    0% {
+        opacity: 1;
+    }
+
+    33.33% {
+        opacity: 1;
+    }
+
+    66.66% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+
+
+#section-2 {
+    position: absolute;
+    top: 20%;
+    width: 400px;
+    transform: translate(10rem, 9em);
+}
+
+#section-2 h3 {
+    font-size: 3rem;
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+    font-style: normal;
+    margin-bottom: 2rem;
+}
+
+#section-2 p {
+    font-size: 18px;
+    line-height: 1.5rem;
+}
+
+#section-2 a {
+    text-decoration: none;
+    position: relative;
+    padding: 1.2rem 2rem;
+    border-radius: 2rem;
+    top: 2rem;
+    color: #000;
+    background-color: #fabcc6;
+}
+
+#section-2 a:hover {
+    background-color: #ffffff00;
+    border: 1px solid black;
+    transition: 2s;
+}
+
+
+.carousel img {
+    height: auto;
+    width: 200px;
+}
+
+
+.carousel {
+    margin: 3em auto;
+    text-align: center;
+    display: flex;
+    width: 60%;
+    overflow-x: auto;
+    gap: 1em;
+    align-items: center;
+    scroll-behavior: smooth;
+    anchor-name: --carousel;
+    scroll-snap-type: X mandatory;
+    scroll-marker-group: after;
+}
+
+.carousel-2::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: .5em;
+}
+
+.carousel ::scroll-marker {
+    content: '';
+    height: 1em;
+    width: 1em;
+    font-size: 10px;
+    background-color: rgb(84, 84, 139);
+    border-radius: 30%;
+}
+
+
+.carousel-2::scroll-marker:target-current {
+    background-color: rgb(231, 225, 225);
+}
+
+.carousel::scroll-button(left) {
+    content: '→';
+    border: none;
+    background-color: red;
+    font-family: consolas;
+    font-size: 3em;
+    color: white;
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: fixed;
+    position-anchor: --carousel;
+    position-area: right center;
+    translate: -50%;
+}
+
+.carousel::scroll-button(right) {
+    content: '←';
+    border: none;
+    background-color: red;
+    font-family: consolas;
+    font-size: 3em;
+    color: white;
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: fixed;
+    position-anchor: --carousel;
+    position-area: left center;
+    translate: 50%;
+}
+
+
+.carousel::scroll-button(right):disabled {
+    opacity: 0.5;
+    cursor: auto;
+}
+
+.carousel::scroll-button(left):disabled {
+    opacity: 0.5;
+    cursor: auto;
+}
+
+
+.carousel::-webkit-scrollbar {
+    width: 6px;
+    /* scrollbar width */
+    height: 6px;
+    /* horizontal scrollbar height */
+    background: transparent;
+}
+
+/* .carousel::-webkit-scrollbar-thumb {
+    background: repeating-linear-gradient(
+        135deg,
+        #888,
+        #888 2px,
+        transparent 2px,
+        transparent 6px
+    );
+    border-radius: 3px;
+}
+
+.carousel::-webkit-scrollbar-track {
+    background: transparent;
+} */
+
+.carousel img {
+    scroll-snap-align: start;
+    flex: 0 0 20em;
+    height: 12em;
+    background-color: var(--primary-color);
+    padding: 1em;
+    border-radius: 5em;
+}
+
+.skin-title {
+    position: absolute;
+    transform: translate(17rem, 5rem);
+    font-family: "Oleo Script", system-ui;
+    font-size: 30px;
+}
+
+
+.product {
+    display: grid;
+    margin-top: 8rem;
+    grid-template-columns: repeat(3, 350px);
+    grid-column-gap: 2rem;
+    justify-content: center;
+    gap: 3rem;
+}
+
+
+.product-1 {
+    text-align: center;
+}
+
+.Cart {
+    text-decoration: none;
+    /* border: 1px solid black; */
+    margin-top: 2rem;
+    align-content: center;
+}
+
+.Cart a {
+    text-decoration: none;
+    background-color: #f8b8c3;
+    padding: 1rem 5rem;
+    color: #000;
+    height: 40px;
+    border-radius: 2rem;
+    align-content: center;
+}
+
+.Cart a:hover {
+    box-shadow: inset 242px 0 0 blue;
+    transition: 2s;
+    color: #fff;
+}
+
+
+.Cart-2 {
+    text-decoration: none;
+    /* border: 1px solid black; */
+    margin-top: 2rem;
+    align-content: center;
+}
+
+.Cart-2 a:hover {
+    box-shadow: inset 242px 0 0 blue;
+    transition: 2s;
+    color: #fff;
+}
+
+.Cart-2 a {
+    text-decoration: none;
+    background-color: #f8b8c3;
+    padding: 1rem 5rem;
+    color: #000;
+    height: 40px;
+    border-radius: 2rem;
+    align-content: center;
+}
+
+.product-1 h4 {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.product-1 p {
+    margin-top: 5px;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.product-1 select {
+    position: relative;
+    cursor: pointer;
+    font-size: 1rem;
+    right: 1rem;
+}
+
+.product-1 input {
+    cursor: pointer;
+    text-align: center;
+    width: 50px;
+    font-size: 1rem;
+}
+
+
+.product-1 img {
+    border-radius: 3rem;
+    border: 1px solid #f8b8c3;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+}
+
+.vieaw-all {
+    height: 60px;
+    position: relative;
+    align-content: center;
+    width: 200px;
+    text-align: center;
+
+    transform: translate(43rem, 6rem);
+}
+
+
+.vieaw-all a {
+    text-decoration: none;
+    background-color: blue;
+    color: #fff;
+    border-radius: 16px;
+    padding: 20px 35px;
+    font-size: 16px;
+
+}
+
+
+
+
+
+
+
+
+
+/* Watch section */
+.watch-title {
+    position: absolute;
+    transform: translate(17rem, 8rem);
+    font-family: "Oleo Script", system-ui;
+    font-size: 30px;
+}
+
+
+.watch-section {
+    display: grid;
+    margin-top: 12rem;
+    grid-template-columns: repeat(3, 350px);
+    justify-content: center;
+    gap: 3rem;
+}
+
+
+.watch-section-2 {
+    text-align: center;
+}
+
+.watch-Cart {
+    text-decoration: none;
+    /* border: 1px solid black; */
+    margin-top: 2rem;
+    align-content: center;
+}
+
+.watch-Cart a {
+    text-decoration: none;
+    background-color: #f8b8c3;
+    padding: 1rem 5rem;
+    color: #000;
+    height: 40px;
+    border-radius: 2rem;
+    align-content: center;
+}
+
+.watch-Cart a:hover {
+    box-shadow: inset 242px 0 0 blue;
+    transition: 2s;
+    color: #fff;
+}
+
+.watch-section-2 h4 {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.watch-section-2 p {
+    margin-top: 5px;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.watch-section-2 select {
+    position: relative;
+    cursor: pointer;
+    font-size: 1rem;
+    right: 1rem;
+}
+
+.watch-section-2 input {
+    cursor: pointer;
+    text-align: center;
+    width: 50px;
+    font-size: 1rem;
+}
+
+
+.watch-section-2 img {
+    border-radius: 3rem;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+}
+
+
+.vieaw-all-2 {
+    height: 60px;
+    position: relative;
+    align-content: center;
+    width: 200px;
+    text-align: center;
+    margin-bottom: 8rem;
+    transform: translate(43rem, 4rem);
+}
+
+.vieaw-all-2 a {
+    text-decoration: none;
+    background-color: blue;
+    color: #fff;
+    border-radius: 16px;
+    padding: 20px 35px;
+    font-size: 16px;
+
+}
+
+
+
+
+/* Footer section */
+footer {
+    display: flex;
+    color: #d8cbcb;
+    align-items: center;
+    background-color: #000;
+    min-height: 30vh;
+    margin-top: 5rem;
+    justify-content: center;
+    padding: 2rem 3rem;
+    gap: 15px;
+}
+
+
+.footer-text {
+    display: flex;
+    gap: 5rem;
+    justify-content: center;
+    align-content: center;
+}
+
+
+.footer-text h3 {
+    color: #E571D0;
+    margin-bottom: 1rem;
+    cursor: pointer;
+}
+
+.footer-text p {
+    line-height: 2rem;
+    color: #fff;
+}
+
+
+.schh {
+    font-family: 'Times New Roman';
+    position: relative;
+    width: 200px;
+    margin-right: 6em;
+    height: 40px;
+    background: transparent;
+    border: 1px solid #E571D0;
+    margin-top: px;
+    color: #fff;
+    border-right: none;
+    font-size: 20px;
+    padding: 10px;
+    border-bottom-left-radius: 5px;
+    border-top-left-radius: 5px;
+}
+
+.schh::placeholder {
+    color: white;
+}
+
+
+/* footer INPUT BUTTON */
+.btnn {
+    width: 100px;
+    position: relative;
+    height: 40px;
+    background: blue;
+    right: 6.3em;
+    outline: none;
+    text-decoration: none;
+    border: none;
+    font-size: 20px;
+    color: #fff;
+    border-bottom-right-radius: 5px;
+    border-top-right-radius: 5px;
+    cursor: pointer;
+    transition: 1.5s;
+}
+
+.btnn:hover {
+    box-shadow: inset 168px 0 0 rgb(255, 255, 255);
+    color: #000000;
+    animation: scaleUp 0.3s ease-in-out;
+}
+
+.schh:focus {
+    outline: none;
+    color: #fff;
+}
+
+.section-icons {
+    position: relative;
+    background-color: blue;
+    text-align: center;
+
+}
+
+
+.section-icons #icons {
+    font-size: 1.5rem;
+    margin-left: 3rem;
+    color: #fff;
+}
+
+@media (max-width: 440px) {
+    .nav-links {
+        flex-direction: column;
+        position: absolute;
+        background-color: rgba(121, 111, 111, 0.884);
+        right: 2rem;
+       left: 1rem;
+        width: 30vw;
+        padding: 1em 0;
+        display: none;
+        z-index: 1000;
+    }
+    .nav-links a {
+        text-decoration: none;
+        color: white;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-toggle {
+        display: flex;
+        top: 3rem;
+        left: 4rem;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        font-size: 16px;
+        width: 100%;
+    }
+    .logo{
+        width: 50vw;
+        position: relative;
+        display: inline-block;
+        left: 5rem;
+    }
+
+    .logo h1 {
+        font-size: 15px;
+        text-align: center;
+        position: relative;
+        margin: 1em auto; /* Add this line */
+        display: block;
+        width: fit-content;
+    }
+
+    .srch {
+        align-self: center;
+        position: relative;
+        top: -1rem;
+        right: 1rem;
+
+    }
+
+    .srch :first-child {
+        position: relative;
+        right: 1rem;
+    }
+
+    .srch #icons {
+        text-decoration: none;
+        color: #020202;
+        font-size: 1rem;
+    }
+
+
+
+
+
+
+
+    #sectionss{
+        width: 100%;
+        background-image: url(picture/african-american-woman-wearing-casual-clothes-looking-watch-time-worried-afraid-getting-late.jpg);
+       
+    }
+    #sectionss img{
+        display: none;
+    }
+    #section-2{
+        right: 12rem;
+        width: 90%;
+    }
+    #section-2 h3{
+        font-size: 2rem;
+    }
+    #section-2 p{
+        font-size: 1.2rem;
+        color: rgb(241, 241, 241);
+        width: 80%;
+    }
+    .skin-title{
+        position: relative;
+        font-size: 20px;
+        justify-content: center;
+        left: -5rem;
+    }
+    .product{
+        grid-template-columns: auto;
+    }
+    .product-1{
+        font-size: 14px;
+    }
+    .watch-section{
+        grid-template-columns: 300px;
+    }
+    .watch-title{
+        position: relative;
+        font-size: 20px;
+        width: 50%;
+    }
+    .vieaw-all{
+        position: static !important;
+        margin: 2em auto !important;
+        width: 100%;
+        max-width: 160px;
+        text-align: center;
+        display: block;
+        left: unset !important;
+        right: unset !important;
+        transform: none !important;
+    }
+    .vieaw-all-2{
+        position: static !important;
+        margin: 2em auto !important;
+        width: 100%;
+        max-width: 160px;
+        text-align: center;
+        display: block;
+        left: unset !important;
+        right: unset !important;
+        transform: none !important;
+    }
+    footer{
+        justify-content: center;
+        width: 100%;
+        font-size: 1rem;
+    }
+    .footer-text{
+       display: grid;
+       grid-template-columns: auto;
+        font-size: 1rem;
+    }
+    #fot-form{
+        display: flex;
+    }
+}
+
+ 
+
+
+
+
+@media (max-width: 600px) {
+    .nav-links {
+        flex-direction: column;
+        position: absolute;
+        background-color: rgba(121, 111, 111, 0.884);
+        right: 2rem;
+       left: 1rem;
+        width: 30vw;
+        padding: 1em 0;
+        display: none;
+        z-index: 1000;
+    }
+    .nav-links a {
+        text-decoration: none;
+        color: white;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-toggle {
+        display: flex;
+        top: 3rem;
+        left: 4rem;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        font-size: 16px;
+        width: 100%;
+    }
+    .logo{
+        width: 50vw;
+        display: inline-block;
+        right: 3rem;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+        
+        text-align: center;
+        position: relative;
+        margin: 1em auto; /* Add this line */
+        display: block;
+        width: fit-content;
+    }
+
+    .srch {
+        align-self: center;
+        position: relative;
+        top: -1rem;
+        right: 1rem;
+
+    }
+
+    .srch :first-child {
+        position: relative;
+        right: 1rem;
+    }
+
+    .srch #icons {
+        text-decoration: none;
+        color: #020202;
+        font-size: 1rem;
+    }
+
+
+
+
+
+
+
+    #sectionss{
+        width: 100%;
+        background-image: url(picture/african-american-woman-wearing-casual-clothes-looking-watch-time-worried-afraid-getting-late.jpg);
+       
+    }
+    #sectionss img{
+        display: none;
+    }
+    #section-2{
+        right: 12rem;
+        width: 90%;
+    }
+    #section-2 h3{
+        font-size: 2rem;
+    }
+    #section-2 p{
+        font-size: 1.2rem;
+        color: rgb(241, 241, 241);
+        width: 80%;
+    }
+    .skin-title{
+        position: relative;
+        justify-content: center;
+        left: -5rem;
+    }
+    .product{
+        grid-template-columns: auto;
+    }
+    .product-1{
+        font-size: 14px;
+    }
+    .watch-section{
+        grid-template-columns: 300px;
+    }
+    .watch-title{
+        position: relative;
+        left: -5rem;
+        width: 50%;
+    }
+    .vieaw-all{
+        font-size: 1rem;
+         position: relative;
+         left: -27rem;
+        width: 160px;
+        text-align: center;
+    }
+    .vieaw-all-2{
+        font-size: 1rem;
+         position: relative;
+        left: -27rem;
+        width: 160px;
+        text-align: center;
+    }
+    footer{
+        justify-content: center;
+        width: 100%;
+        font-size: 1rem;
+    }
+    .footer-text{
+       display: grid;
+       grid-template-columns: auto;
+        font-size: 1rem;
+    }
+    #fot-form{
+        display: flex;
+    }
+}
+
+
+
+
+
+/* small tablet size */
+@media (max-width: 768px) {
+    .nav-links {
+        flex-direction: column;
+        position: absolute;
+        background-color: rgba(121, 111, 111, 0.884);
+        top: 70px;
+        right: 0.1rem;
+        width: 25vw;
+        padding: 1em 0;
+        display: none;
+        z-index: 1000;
+    }
+    .nav-links a {
+        text-decoration: none;
+        color: white;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-toggle {
+        display: flex;
+        top: 3rem;
+        left: 4rem;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        font-size: 16px;
+        width: 100%;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+        position: relative;
+        right: 12rem;
+        margin-left: 5rem;
+    }
+
+    .srch {
+        align-self: center;
+        position: relative;
+        top: -1rem;
+        right: 1rem;
+
+    }
+
+    .srch :first-child {
+        position: relative;
+        right: 1rem;
+    }
+
+    .srch #icons {
+        text-decoration: none;
+        color: #020202;
+        font-size: 1rem;
+    }
+
+
+
+
+
+
+
+    #sectionss{
+        width: 100%;
+        background-image: url(picture/african-american-woman-wearing-casual-clothes-looking-watch-time-worried-afraid-getting-late.jpg);
+       
+    }
+    #sectionss img{
+        display: none;
+    }
+    #section-2{
+        right: 12rem;
+        width: 90%;
+    }
+    #section-2 h3{
+        font-size: 2rem;
+    }
+    #section-2 p{
+        font-size: 1.2rem;
+        color: rgb(241, 241, 241);
+        width: 80%;
+    }
+    .skin-title{
+        position: relative;
+        right: 1rem;
+        width: 50%;
+    }
+    .product{
+        grid-template-columns: 300px;
+        
+    }
+    .product-1{
+        font-size: 14px;
+    }
+    .watch-section{
+        grid-template-columns: 300px
+    }
+    .watch-title{
+        position: relative;
+        right: 1rem;
+        width: 50%;
+    }
+    .vieaw-all{
+        font-size: 1rem;
+         position: relative;
+        right: 24rem;
+        width: 160px;
+        text-align: center;
+    }
+    .vieaw-all-2{
+        font-size: 1rem;
+         position: relative;
+        right: 24rem;
+        width: 160px;
+        text-align: center;
+    }
+    footer{
+        justify-content: center;
+        width: 100%;
+        font-size: 1rem;
+    }
+    .footer-text{
+      flex-direction: column;
+        font-size: 1rem;
+    }
+    #fot-form{
+        display: flex;
+    }
+}
+
+
+
+
+
+
+/* large tablet size */
